@@ -84,8 +84,25 @@ app.get('/contact', (req, res) => {
     res.render('responsiveExample', { state, head});
     console.log('responsiveExample')
   });
+    app.get('/valuessubmitted', (req, res) => {
+    state={valuessubmited : true}
+    console.table(req.query);
+    head={title:"form values"} ;
+    res.render('valuessubmitted', { state, head, data: req.query });
+    console.log('valuessubmitted')
+  });
+   app.get('/bsform', (req, res) => {
+    state={bsform : true}
+    console.table(req.query);
+    head={title:"form values"} ;
+    res.render('bootstrapform', { state, head, data: req.query });
+    console.log('bsform')
+  });
 
   app.use(express.static('public'));
+
+
+
 
 
 // Start the server
